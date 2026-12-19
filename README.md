@@ -1,148 +1,46 @@
-# Sign Language to Speech 🎙️🤟
+# 🤟 Sign Language to Speech
 
-![Contributors](https://img.shields.io/github/contributors/aswathraj01/Sign-Language-to-Speech?style=for-the-badge)
-![Forks](https://img.shields.io/github/forks/aswathraj01/Sign-Language-to-Speech?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/aswathraj01/Sign-Language-to-Speech?style=for-the-badge)
-![Issues](https://img.shields.io/github/issues/aswathraj01/Sign-Language-to-Speech?style=for-the-badge)
-![License](https://img.shields.io/github/license/aswathraj01/Sign-Language-to-Speech?style=for-the-badge)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aswath%20Raj-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/aswath-raj-144b032ba/)
+**A webcam-based fingerspelling prototype.** Show one hand to assemble A–Z letters into text, then press **Enter** to read it aloud. This project recognizes individual signs, not full sign-language sentences.
 
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Webcam-5C3EE8?logo=opencv&logoColor=white)
 
+## 🚀 Run locally
 
+Use a computer with a webcam and audio output. Start with Python 3.11 for the pinned MediaPipe dependency.
 
-## About The Project
-
-
-Sign language is a primary mode of communication for deaf and speech-impaired individuals, yet most people do not understand it.  
-This project aims to bridge that communication gap by converting **sign language letters (A–Z)** into **real-time audible speech** using a standard webcam.
-
-The system uses **MediaPipe** for hand landmark detection and a **machine learning model** to classify hand gestures efficiently. Each recognized letter is spoken continuously in real time, even if the same sign is repeated.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-### Built With
-
-![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python)
-![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?style=for-the-badge&logo=opencv)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Tracking-orange?style=for-the-badge&logo=google)
-![NumPy](https://img.shields.io/badge/NumPy-Numerical%20Computing-blue?style=for-the-badge&logo=numpy)
-![Scikit--Learn](https://img.shields.io/badge/Scikit--Learn-ML-yellow?style=for-the-badge&logo=scikit-learn)
-![Pygame](https://img.shields.io/badge/Pygame-Audio-lightgrey?style=for-the-badge&logo=pygame)
-![pyttsx3](https://img.shields.io/badge/pyttsx3-TTS-purple?style=for-the-badge)
-![ElevenLabs](https://img.shields.io/badge/ElevenLabs-Text%20to%20Speech-black?style=for-the-badge)
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Getting Started
-
-Follow the steps below to set up the project locally.
-
-### Prerequisites
-
-* Python 3.9 or higher
-* Webcam
-* pip package manager
-
-### Installation
-
-1. Clone the repository
-   ```sh
-   git clone https://github.com/aswathraj01/Sign-Language-to-Speech.git
-Navigate to the project directory
-
+```powershell
+git clone https://github.com/aswathraj01/Sign-Language-to-Speech.git
 cd Sign-Language-to-Speech
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirement.txt
+.venv\Scripts\python.exe realtime_words_audio.py
+```
 
+On macOS or Linux, use `.venv/bin/python` in the last two commands. Run from the repository root so the script can find `model/sign_model.pkl`.
 
-Create and activate a virtual environment
+## 🎮 Webcam controls
 
-python -m venv venv
-venv\Scripts\activate
+| Action | Result |
+| --- | --- |
+| Hold a sign in view with one hand | Add the recognized letter to the text |
+| Lower your hand briefly | Insert a space and apply spell correction |
+| Show two hands | Pause recognition |
+| Press **Enter** | Read the assembled text aloud |
+| Press **Q** | Quit |
 
+## 🔊 Speech options
 
-Install required dependencies
+**Offline by default:** `pyttsx3` uses your system's speech engine without sending text to a service. If webcam input works but you hear nothing, check your OS speech engine and audio output.
 
-pip install -r requirements.txt
+**Optional ElevenLabs voice:** Install `playsound` in the same environment and set `ELEVENLABS_API_KEY` in the environment you launch the script from. Never put the key in source or commit it. When enabled, the text you choose to speak is sent to ElevenLabs. If cloud audio is unavailable, the app falls back to offline speech.
 
+## 🧪 Quick check
 
-(Optional) Add your ElevenLabs API key in the code
+Run without the ElevenLabs variable. Confirm you can add a letter, press **Enter** to hear local speech, and press **Q** to close the webcam window.
 
-ELEVEN_API_KEY = "YOUR_API_KEY"
+## 🛠️ How it works
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-Usage
+OpenCV reads the webcam. MediaPipe finds hand landmarks, and a scikit-learn model predicts a letter from them. A short prediction buffer smooths the output before text is assembled and read aloud.
 
-Run the real-time sign language recognition system:
-
-python sign_language_to_speech.py
-
-Controls
-
-Q → Quit the application
-
-Show a sign language letter → The system recognizes and speaks it continuously
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Roadmap
-
-- ✅ Real-time hand detection
-- ✅ Letter-level sign recognition
-- ✅ Continuous audio output
-- ⏳ Word-level recognition
-- ⏳ Sentence-level recognition
-- 📱 Mobile / Web deployment
-
-
-See the open issues
- for a full list of proposed features.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-License
-
-Distributed under the MIT License.
-See LICENSE for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-Contact
-
-Aswath Raj
-GitHub: @aswathraj01
-
-Project Link:
-https://github.com/aswathraj01/Sign-Language-to-Speech
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-Acknowledgments
-
-MediaPipe by Google
-
-OpenCV Community
-
-Scikit-learn
-
-ElevenLabs Text-to-Speech API
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-<!-- MARKDOWN LINKS & IMAGES -->
-
----
-
-### ✅ This README is:
-- GitHub-professional  
-- Portfolio-ready  
-- Interview & viva safe  
-- Clean and readable  
-- Based on **Best-README-Template standard**
-
-If you want next, I can:
-- Add **badges for Python version**
-- Generate **requirements.txt**
-- Create **demo screenshots section**
-- Make a **short academic README**
-
-Just say 👍
+Maintained by [Aswath Raj](https://github.com/aswathraj01).
