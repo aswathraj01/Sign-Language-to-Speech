@@ -37,38 +37,34 @@ def correct_word(word):
 # ================== TEXT TO SPEECH ==================
 engine = pyttsx3.init()
 
-ELEVEN_API_KEY = "sk_c11e62579b7fbb5ccded89ecd21914066251ece33b242b08"
-VOICE_ID = "EXAVITQu4vr4xnSDxMaL" 
+VOICE_ID = "EXAVITQu4vr4xnSDxMaL"
 
 def speak_text(text):
-    try:
-        url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
-        headers = {
-            "xi-api-key": ELEVEN_API_KEY,
-            "Content-Type": "application/json"
-        }
-        data = {
-            "text": text,
-            "voice_settings": {
-                "stability": 0.5,
-                "similarity_boost": 0.7
+    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    if api_key:
+        try:
+            from tempfile import TemporaryDirectory
+            from pathlib import Path
+            from playsound import playsound
+
+            url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
+            headers = {"xi-api-key": api_key, "Content-Type": "application/json"}
+            data = {
+                "text": text,
+                "voice_settings": {"stability": 0.5, "similarity_boost": 0.7},
             }
-        }
+            response = requests.post(url, json=data, headers=headers, timeout=5)
+            response.raise_for_status()
+            with TemporaryDirectory() as directory:
+                audio = Path(directory) / "speech.mp3"
+                audio.write_bytes(response.content)
+                playsound(str(audio), True)
+            return
+        except Exception:
+            print("ElevenLabs unavailable; using offline speech.")
 
-        response = requests.post(url, json=data, headers=headers, timeout=5)
-        response.raise_for_status()
-
-        with open("temp_audio.mp3", "wb") as f:
-            f.write(response.content)
-
-        from playsound import playsound
-        playsound("temp_audio.mp3", True)
-        os.remove("temp_audio.mp3")
-
-    except Exception as e:
-        print("ElevenLabs failed, using pyttsx3:", e)
-        engine.say(text)
-        engine.runAndWait()
+    engine.say(text)
+    engine.runAndWait()
 
 # ================== VARIABLES ==================
 cap = cv2.VideoCapture(0)
